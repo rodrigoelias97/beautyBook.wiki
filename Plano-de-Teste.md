@@ -81,4 +81,3 @@ Garantir que a BeautyBook API permita autenticar usuários, gerenciar serviços,
 | Banco em memória mascara problemas de persistência. | Médio | Registrar limitação e revisar quando houver banco real. |
 | Datas dependem do dia atual. | Médio | Helpers calculam datas futuras válidas. |
 | Testes de performance criam dados repetidos. | Médio | Usar massa controlada e reiniciar a API entre execuções quando necessário. |
-| Wiki do GitHub pode estar desabilitada. | Baixo | Manter páginas em Markdown prontas para publicação. |
