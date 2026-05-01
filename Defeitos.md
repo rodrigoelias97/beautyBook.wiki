@@ -1,36 +1,35 @@
 # Defeitos
 
-Modelo de relato de defeito baseado em ISO-29119-3 e ferramentas de gestao de defeitos.
+Modelo de relato de defeito baseado em ISO-29119-3 e ferramentas de gestão de defeitos.
 
 ## Template
 
-| Campo | Descricao |
+| Campo | Descrição |
 |---|---|
-| ID | Identificador unico do defeito. |
-| Titulo | Descricao breve e objetiva. |
+| ID | Identificador único do defeito. |
+| Título | Descrição breve e objetiva. |
 | Testador | Pessoa que encontrou o defeito. |
-| Data e hora | Momento da identificacao. |
-| Ambiente | Local, branch, commit, navegador/ferramenta se aplicavel. |
+| Data e hora | Momento da identificação. |
+| Ambiente | Local, branch, commit, navegador/ferramenta se aplicável. |
 | Resultado esperado | Como a API deveria se comportar. |
 | Resultado atual | O que aconteceu de fato. |
-| Passos para reproduzir | Sequencia minima para reproduzir. |
-| Evidencias | Payload, resposta HTTP, log, print ou relatorio. |
-| Prioridade | Ordem sugerida de correcao. |
-| Severidade | Impacto para usuario ou negocio. |
-| Rastreabilidade | Caso de teste, condicao, risco ou requisito relacionado. |
-| Status | Novo, Em analise, Em correcao, Corrigido, Reaberto, Fechado. |
+| Passos para reproduzir | Sequência mínima para reproduzir. |
+| Evidências | Payload, resposta HTTP, log, print ou relatório. |
+| Prioridade | Ordem sugerida de correção. |
+| Severidade | Impacto para usuário ou negócio. |
+| Rastreabilidade | Caso de teste, condição, risco ou requisito relacionado. |
+| Status | Novo, Em análise, Em correção, Corrigido, Reaberto, Fechado. |
 
 ## Exemplo
 
 | Campo | Valor |
 |---|---|
 | ID | DEF-AGD-001 |
-| Titulo | API permite criar agendamento em horario conflitante. |
+| Título | API permite criar agendamento em horário conflitante. |
 | Resultado esperado | Retornar `409 TIME_SLOT_OVERLAP`. |
 | Resultado atual | Retornou `201 CONFIRMED`. |
-| Evidencias | Payload de criacao e resposta HTTP. |
+| Evidências | Payload de criação e resposta HTTP. |
 | Prioridade | Alta |
 | Severidade | Alta |
 | Rastreabilidade | CT-AGD-007, R-003 |
 | Status | Novo |
-

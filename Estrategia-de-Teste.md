@@ -1,62 +1,61 @@
-# Estrategia de Teste
+# Estratégia de Teste
 
 ## Abordagem geral
 
-A estrategia combina testes automatizados de API, validacoes de regras de negocio, testes baseados em risco e sessoes exploratorias. A automacao cobre os fluxos deterministas e repetitivos; o charter exploratorio cobre perguntas, comportamentos inesperados e riscos que nao aparecem facilmente em tabelas de decisao.
+A estratégia combina testes automatizados de API, validações de regras de negócio, testes baseados em risco e sessões exploratórias. A automação cobre os fluxos determinísticos e repetitivos; o charter exploratório cobre perguntas, comportamentos inesperados e riscos que não aparecem facilmente em tabelas de decisão.
 
-## Piramide aplicada
+## Pirâmide aplicada
 
 | Camada | Como foi aplicada |
 |---|---|
 | API funcional | Testes com Supertest exercitando diretamente os endpoints Express. |
-| Regras de negocio | Validacoes de horario, dias, intervalos, servicos e agendamentos. |
-| Autorizacao | Verificacao de permissoes por perfil `ADMIN` e `CLIENT`. |
+| Regras de negócio | Validações de horário, dias, intervalos, serviços e agendamentos. |
+| Autorização | Verificação de permissões por perfil `ADMIN` e `CLIENT`. |
 | Performance | Scripts K6 para smoke, load, stress e spike. |
-| Exploratorio | Charter e relatorio de sessao para descoberta de riscos e defeitos. |
+| Exploratório | Charter e relatório de sessão para descoberta de riscos e defeitos. |
 
-## Padroes usados nos testes
+## Padrões usados nos testes
 
 - Um arquivo por rota dentro de `test/api`.
-- Descricoes dos testes em portugues.
-- Cada cenario em um `it` separado.
+- Descrições dos testes em português.
+- Cada cenário em um `it` separado.
 - Fixtures em `test/fixtures`.
 - Helpers em `test/helpers`.
-- Reset do banco em memoria antes de cada teste.
-- Uso de `supertest` para simular chamadas reais HTTP.
+- Reset do banco em memória antes de cada teste.
+- Uso de `supertest` para simular chamadas HTTP reais.
 - Uso de `chai` para validar status, payload e regras esperadas.
 
-## Estrategia por rota
+## Estratégia por rota
 
 | Rota | Foco dos testes | Prioridade |
 |---|---|---|
-| Auth | Login valido e rejeicao de credenciais invalidas. | Alta |
-| Services | CRUD, permissao ADMIN, validacao de nome, valor e tempo. | Alta |
-| Business rules | Horario, dias de funcionamento e intervalos. | Alta |
-| Availability | Calculo de horarios livres e bloqueios por regra. | Alta |
-| Appointments | Criacao, conflitos, limites diarios, consulta, cancelamento e exclusao. | Alta |
+| Auth | Login válido e rejeição de credenciais inválidas. | Alta |
+| Services | CRUD, permissão ADMIN, validação de nome, valor e tempo. | Alta |
+| Business rules | Horário, dias de funcionamento e intervalos. | Alta |
+| Availability | Cálculo de horários livres e bloqueios por regra. | Alta |
+| Appointments | Criação, conflitos, limites diários, consulta, cancelamento e exclusão. | Alta |
 
-## Estrategia de performance
+## Estratégia de performance
 
-| Cenario | Objetivo | Thresholds principais |
+| Cenário | Objetivo | Thresholds principais |
 |---|---|---|
-| Smoke | Confirmar que a jornada principal funciona com carga minima. | Falha `0`, p95 `< 500ms`. |
+| Smoke | Confirmar que a jornada principal funciona com carga mínima. | Falha `0`, p95 `< 500ms`. |
 | Load | Validar comportamento com carga sustentada moderada. | Falha `< 1%`, p95 `< 800ms`. |
-| Stress | Observar limites com aumento progressivo de usuarios virtuais. | Falha `< 5%`, p95 `< 1500ms`. |
-| Spike | Avaliar reacao a pico brusco de usuarios. | Falha `< 10%`, p95 `< 2000ms`. |
+| Stress | Observar limites com aumento progressivo de usuários virtuais. | Falha `< 5%`, p95 `< 1500ms`. |
+| Spike | Avaliar reação a pico brusco de usuários. | Falha `< 10%`, p95 `< 2000ms`. |
 
 ## Dados e massa de teste
 
 | Tipo | Origem |
 |---|---|
-| Usuarios | `src/data/store.js` |
-| Servicos | `src/data/store.js` |
-| Regras padrao | `src/data/store.js` |
+| Usuários | `src/data/store.js` |
+| Serviços | `src/data/store.js` |
+| Regras padrão | `src/data/store.js` |
 | Payloads API | `test/fixtures` |
 | Payloads performance | `test/performance/fixtures` |
 
-## Relatorios
+## Relatórios
 
-- Execucao simples: `npm test`.
-- Relatorio HTML: `npm run test:report`.
+- Execução simples: `npm test`.
+- Relatório HTML: `npm run test:report`.
 - Performance: comandos `npm run test:performance:*`.
-
